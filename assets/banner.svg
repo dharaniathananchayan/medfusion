@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="MedFusion AI — Multimodal Medical Assistant Banner">
+  <defs>
+    <!-- Soft Light Clinical Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fbff" />
+      <stop offset="55%" stop-color="#eef6fc" />
+      <stop offset="100%" stop-color="#e3f2f8" />
+    </linearGradient>
+
+    <!-- Primary Medical Blue-Teal Gradient -->
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+
+    <!-- Subtle Diagonal Surface Accent -->
+    <linearGradient id="diagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.22" />
+    </linearGradient>
+
+    <!-- Soft Radiograph Screen Gradient -->
+    <linearGradient id="xrayBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f2942" />
+      <stop offset="100%" stop-color="#081a2e" />
+    </linearGradient>
+
+    <!-- Dot Matrix Pattern -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#94a3b8" fill-opacity="0.26" />
+    </pattern>
+
+    <!-- Soft Card Shadow -->
+    <filter id="cardShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.09" />
+    </filter>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0284c7" flood-opacity="0.12" />
+    </filter>
+
+    <clipPath id="bannerClip">
+      <rect x="0" y="0" width="1280" height="320" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#bannerClip)">
+    <!-- Base Light Clinical Background -->
+    <rect x="0" y="0" width="1280" height="320" fill="url(#bgGrad)" />
+
+    <!-- Subtle Dot Grid Overlay -->
+    <rect x="0" y="0" width="1280" height="320" fill="url(#dotGrid)" />
+
+    <!-- Right-Side Geometric Shapes (Mirroring Reference Composition) -->
+    <polygon points="880,320 1055,0 1280,0 1280,320" fill="url(#diagGrad)" />
+    <circle cx="1155" cy="48" r="115" fill="#0284c7" fill-opacity="0.06" />
+    <circle cx="1010" cy="300" r="90" fill="#0d9488" fill-opacity="0.06" />
+
+    <!-- ================= LEFT: APP ICON BADGE ================= -->
+    <g transform="translate(88, 102)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="114" height="114" rx="26" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5" />
+      <rect x="10" y="10" width="94" height="94" rx="20" fill="#e0f2fe" fill-opacity="0.55" />
+
+      <!-- Stylized Medical Cross + Pulse Bar -->
+      <rect x="46" y="25" width="22" height="64" rx="7" fill="url(#brandGrad)" />
+      <rect x="25" y="46" width="64" height="22" rx="7" fill="url(#brandGrad)" />
+
+      <!-- Crisp White ECG Pulse Line across Cross -->
+      <polyline
+        points="29,57 44,57 50,43 57,70 63,51 68,57 85,57"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="3.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Accent Coral Status Dot (Mirroring Reference Red Dot) -->
+      <circle cx="88" cy="26" r="7.5" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" />
+    </g>
+
+    <!-- ================= CENTER-LEFT: TYPOGRAPHY ================= -->
+    <g transform="translate(232, 0)">
+      <!-- Main Bold Wordmark -->
+      <text
+        x="0"
+        y="166"
+        font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="74"
+        font-weight="800"
+        letter-spacing="-2.4"
+      >
+        <tspan fill="#0f172a">MedFusion</tspan><tspan fill="url(#brandGrad)" dx="6">AI</tspan>
+      </text>
+
+      <!-- Subtitle -->
+      <text
+        x="3"
+        y="206"
+        font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="23"
+        font-weight="500"
+        fill="#334155"
+        letter-spacing="-0.2"
+      >
+        Multimodal Medical Assistant &amp; Clinical Triage
+      </text>
+
+      <!-- Accent Pill Bars + Tracked Tagline -->
+      <rect x="3" y="236" width="46" height="5" rx="2.5" fill="#0284c7" />
+      <rect x="57" y="236" width="28" height="5" rx="2.5" fill="#0d9488" />
+      <text
+        x="99"
+        y="244"
+        font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="14"
+        font-weight="700"
+        fill="#64748b"
+        letter-spacing="2.4"
+      >
+        ANALYZE  •  CORRELATE  •  TRIAGE
+      </text>
+    </g>
+
+    <!-- ================= FLOATING AI CONSTELLATION GRAPH ================= -->
+    <g transform="translate(762, 74)">
+      <line x1="8" y1="8" x2="48" y2="42" stroke="#0d9488" stroke-width="2.2" stroke-opacity="0.7" />
+      <line x1="48" y1="42" x2="22" y2="86" stroke="#0284c7" stroke-width="2.2" stroke-opacity="0.7" />
+      <circle cx="8" cy="8" r="5.5" fill="#0d9488" />
+      <circle cx="48" cy="42" r="4.5" fill="#0284c7" />
+      <circle cx="22" cy="86" r="5.5" fill="#0d9488" />
+    </g>
+
+    <!-- ================= RIGHT: FLAT VECTOR CLINICAL ILLUSTRATION ================= -->
+    <!-- Central Stylized Clinical Monitor / Radiograph Workstation -->
+    <g transform="translate(916, 78)" filter="url(#cardShadow)">
+      <!-- Monitor Outer Bezel -->
+      <rect x="0" y="0" width="224" height="176" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+
+      <!-- Top Header Strip of Clinical Display -->
+      <rect x="0" y="0" width="224" height="32" rx="18" fill="#f1f5f9" />
+      <rect x="0" y="18" width="224" height="14" fill="#f1f5f9" />
+      <circle cx="20" cy="16" r="4.5" fill="#0284c7" />
+      <circle cx="34" cy="16" r="4.5" fill="#0d9488" />
+      <rect x="148" y="11" width="58" height="10" rx="5" fill="#ccfbf1" />
+
+      <!-- Radiograph Viewport -->
+      <rect x="14" y="42" width="196" height="118" rx="10" fill="url(#xrayBg)" />
+
+      <!-- Stylized Thoracic Rib Cage / Lungs Vector -->
+      <g opacity="0.92">
+        <!-- Spine -->
+        <rect x="108" y="54" width="8" height="92" rx="4" fill="#38bdf8" fill-opacity="0.35" />
+        <!-- Left Lung Silhouette -->
+        <path d="M103,62 C76,62 60,84 58,116 C57,132 68,142 84,142 L103,142 Z" fill="#7dd3fc" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="1.8" stroke-opacity="0.65" />
+        <!-- Right Lung Silhouette -->
+        <path d="M121,62 C148,62 164,84 166,116 C167,132 156,142 140,142 L121,142 Z" fill="#7dd3fc" fill-opacity="0.22" stroke="#7dd3fc" stroke-width="1.8" stroke-opacity="0.65" />
+        <!-- Subtle AI Region-of-Interest Detection Box -->
+        <rect x="128" y="96" width="28" height="28" rx="5" fill="#2dd4bf" fill-opacity="0.22" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 3" />
+      </g>
+
+      <!-- Live ECG Pulse Line across Bottom of Screen -->
+      <polyline
+        points="22,146 66,146 74,132 82,154 90,138 96,146 202,146"
+        fill="none"
+        stroke="#2dd4bf"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+
+      <!-- Workstation Stand Base -->
+      <rect x="86" y="176" width="52" height="16" fill="#cbd5e1" />
+      <rect x="48" y="190" width="128" height="11" rx="5.5" fill="url(#brandGrad)" />
+    </g>
+
+    <!-- Floating Tilted Card 1 (Top-Left: Clinical EHR & Report Card) -->
+    <g transform="translate(830, 44) rotate(-8)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="144" height="82" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+      <!-- Red/Blue Medical File Badge -->
+      <rect x="14" y="14" width="32" height="34" rx="9" fill="#ef4444" />
+      <rect x="21" y="23" width="18" height="3.2" rx="1.6" fill="#ffffff" />
+      <rect x="21" y="30" width="14" height="3.2" rx="1.6" fill="#ffffff" />
+      <rect x="21" y="37" width="10" height="3.2" rx="1.6" fill="#ffffff" />
+      <!-- EHR Text Lines -->
+      <rect x="56" y="18" width="70" height="7" rx="3.5" fill="#334155" />
+      <rect x="56" y="32" width="52" height="6" rx="3" fill="#94a3b8" />
+      <!-- Bottom Confidence Bar -->
+      <rect x="14" y="61" width="114" height="8" rx="4" fill="#e0f2fe" />
+      <rect x="14" y="61" width="84" height="8" rx="4" fill="url(#brandGrad)" />
+    </g>
+
+    <!-- Floating Tilted Card 2 (Bottom-Right: Triage Verified Card) -->
+    <g transform="translate(1098, 212) rotate(6)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="136" height="68" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+      <!-- Emerald Checkmark Circle -->
+      <circle cx="28" cy="34" r="14" fill="#10b981" />
+      <polyline
+        points="21.5,34 26,38.5 34.5,29.5"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="2.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <!-- Status Lines -->
+      <rect x="52" y="22" width="66" height="7.5" rx="3.75" fill="#0f172a" />
+      <rect x="52" y="37" width="48" height="6" rx="3" fill="#94a3b8" />
+    </g>
+
+    <!-- Crisp Outer Border -->
+    <rect x="1" y="1" width="1278" height="318" rx="19" fill="none" stroke="#dbe7f3" stroke-width="2" />
+  </g>
+</svg>

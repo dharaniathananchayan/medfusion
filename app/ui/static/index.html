@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedFusion AI — Multimodal Medical Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Clean Light Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#0284c7" fill-opacity="0.12" />
+            <path d="M14 7V21M7 14H21" stroke="#0284c7" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">MedFusion AI</h1>
+          <p class="brand-subtitle">Multimodal Clinical Assistant &amp; Triage Workflow</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div class="status-pill" id="healthPill">
+          <span class="status-dot" id="healthDot"></span>
+          <span id="healthText">Connecting...</span>
+        </div>
+        <button class="btn-outline-sm" id="newSessionBtn" title="Reset conversation and uploaded files">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          New Case
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Assistant Workspace -->
+    <main class="workspace">
+      <!-- Left Column: File Upload, Image Reference, Clinical Data & Dynamic Triage -->
+      <aside class="context-rail">
+        <!-- Quick Sample Cases -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Quick Load Patient Case</h2>
+            <span class="card-hint">Demo presets</span>
+          </div>
+          <div class="sample-pills" id="sampleCasePills">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- File Upload & Clinical Data Input -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Upload Medical Files</h2>
+            <label class="clahe-switch" title="Apply OpenCV CLAHE contrast enhancement">
+              <input type="checkbox" id="claheToggle" checked />
+              <span class="switch-track"></span>
+              <span class="switch-label">CLAHE</span>
+            </label>
+          </div>
+
+          <!-- Image Upload Dropzone -->
+          <div class="upload-box" id="imageDropzone">
+            <input type="file" id="imageFileInput" accept=".dcm,.png,.jpg,.jpeg" hidden />
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <div class="upload-copy">
+              <span class="upload-title" id="uploadedImageLabel">Upload X-Ray / DICOM (.dcm, .png, .jpg)</span>
+              <span class="upload-sub">Drag &amp; drop or click to attach image</span>
+            </div>
+          </div>
+
+          <!-- Analyzed Image Preview Card -->
+          <div class="image-ref-card" id="imageRefCard" style="display:none;">
+            <div class="image-ref-frame">
+              <img id="attachedImagePreview" alt="Attached medical image" />
+              <button class="remove-file-btn" id="removeImageBtn" title="Remove attached image">&times;</button>
+            </div>
+            <div class="image-ref-meta">
+              <span class="meta-chip" id="imageModalityMeta">CR • CHEST</span>
+              <span class="meta-chip" id="imageDimMeta">256 × 256</span>
+              <span class="meta-chip accent" id="imageClaheMeta">CLAHE ON</span>
+            </div>
+          </div>
+
+          <!-- Clinical Notes / EHR Report Input -->
+          <div class="notes-block">
+            <div class="notes-head">
+              <label for="clinicalNotesInput" class="field-label">Clinical Notes / EHR Report</label>
+              <label for="reportFileInput" class="link-btn">Upload .txt</label>
+              <input type="file" id="reportFileInput" accept=".txt,.md,.csv" hidden />
+            </div>
+            <textarea
+              id="clinicalNotesInput"
+              class="notes-textarea"
+              rows="5"
+              placeholder="Paste patient history, symptoms, vitals (e.g., SpO2, HR, Temp), or upload a discharge summary..."
+            ></textarea>
+          </div>
+
+          <button class="btn-primary btn-full" id="runMultimodalBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+            <span>Analyze Files &amp; Generate Summary</span>
+          </button>
+        </section>
+
+        <!-- Dynamic Triage Guidance Panel -->
+        <section class="card triage-card" id="triageCard">
+          <div class="card-head">
+            <h2 class="card-title">Dynamic Triage Guidance</h2>
+            <span class="triage-badge neutral" id="sidebarTriageBadge">PENDING</span>
+          </div>
+          <p class="triage-urgency" id="sidebarTriageUrgency">Upload clinical files or pose a question to compute real-time triage priority.</p>
+          <div class="vitals-mini-grid" id="sidebarVitalsGrid"></div>
+          <ul class="triage-reasons-list" id="sidebarTriageReasons"></ul>
+        </section>
+      </aside>
+
+      <!-- Right Column: Clinician Assistant Chatbot & Evidence Stream -->
+      <section class="chat-workspace">
+        <div class="chat-stream" id="chatStream">
+          <!-- Welcome Card -->
+          <div class="welcome-card" id="welcomeCard">
+            <div class="welcome-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0284c7" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </div>
+            <h2>Clinician Multimodal Assistant</h2>
+            <p>
+              Pose clinical questions, upload radiology images (DICOM / PNG / JPEG) and EHR reports, and receive
+              <strong>evidence-based diagnostic summaries</strong> with image references, contextual clinical explanations,
+              adaptive follow-up questions, and live triage guidance.
+            </p>
+            <div class="starter-chips">
+              <button class="followup-chip starter-trigger" data-case="pneumonia">Analyze Pneumonia X-Ray + EHR Case</button>
+              <button class="followup-chip starter-trigger" data-case="cardiomegaly">Analyze Heart Failure Case</button>
+              <button class="followup-chip starter-prompt" data-prompt="What is the guideline empiric antibiotic therapy for inpatient community-acquired pneumonia?">Ask: Inpatient CAP Antibiotics</button>
+              <button class="followup-chip starter-prompt" data-prompt="Patient presents with acute pleuritic chest pain, dyspnea, HR 118 bpm, and SpO2 88%. Provide triage guidance and immediate workup.">Ask: Acute Hypoxemic Triage</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Question & Multimodal Composer -->
+        <div class="composer-wrap">
+          <div class="composer-attachments" id="composerAttachments" style="display:none;"></div>
+          <form class="composer-form" id="chatForm">
+            <button type="button" class="composer-icon-btn" id="composerAttachImgBtn" title="Attach medical image (.dcm, .png, .jpg)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+              </svg>
+            </button>
+            <input
+              type="text"
+              id="chatInput"
+              class="composer-input"
+              placeholder="Ask a clinical question, correlate uploaded X-ray with symptoms, or follow up..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary composer-send-btn" id="sendBtn">
+              <span>Send</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </form>
+          <div class="composer-footer">
+            <span>Clinical decision support powered by free Hugging Face models &amp; BiomedCLIP • PHI auto-sanitized via HIPAA Safe Harbor</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+PATIENT NAME: Arthur Pendelton
+MRN: 39104812
+DATE OF BIRTH: 08/23/1948
+DATE OF EXAM: 11/19/2026
+ORDERING PHYSICIAN: Dr. Sarah Lin, MD
+LOCATION: Mercy General Cardiology Center
+
+CHIEF COMPLAINT:
+Progressive worsening dyspnea on exertion, severe orthopnea requiring 3 pillows, and 10 lb weight gain with bilateral pitting lower extremity edema over 10 days.
+
+VITAL SIGNS:
+- Blood Pressure: 168/96 mmHg
+- Heart Rate: 102 bpm
+- Respiratory Rate: 22 breaths/min
+- Temperature: 36.8 C
+- SpO2: 91% on room air
+
+PHYSICAL EXAMINATION:
+Jugular venous distension noted at 8 cm H2O.
+Cardiovascular: Tachycardic, S3 gallop audible at cardiac apex.
+Pulmonary: Bilateral basilar crackles extending to mid-lung zones.
+Extremities: 3+ bilateral symmetrical lower extremity edema to mid-calf.
+
+IMPRESSION:
+1. Acute Decompensated Heart Failure (ADHF) with volume overload.
+2. Cardiomegaly with pulmonary vascular congestion.
+3. Admit to telemetry unit; initiate IV Furosemide diuresis, fluid restriction.

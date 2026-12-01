@@ -1,0 +1,31 @@
+PATIENT NAME: Eleanor Rigby
+MRN: 84920194
+DATE OF BIRTH: 04/12/1955
+DATE OF EXAM: 11/18/2026
+ORDERING PHYSICIAN: Dr. Jonathan Reed, MD
+LOCATION: St. Jude Metropolitan Hospital, Pulmonary Clinic
+
+CHIEF COMPLAINT:
+Severe shortness of breath, high-grade fever, and productive cough with purulent rust-colored sputum for 5 days.
+
+VITAL SIGNS:
+- Blood Pressure: 132/86 mmHg
+- Heart Rate: 114 bpm
+- Respiratory Rate: 26 breaths/min
+- Temperature: 39.3 C (102.7 F)
+- SpO2: 89% on ambient room air
+
+PHYSICAL EXAMINATION:
+Patient is in moderate respiratory distress, using accessory muscles of respiration.
+Chest auscultation demonstrates diminished breath sounds and coarse crackles over the right lower lobe with localized egophony.
+
+PAST MEDICAL HISTORY:
+- Type 2 Diabetes Mellitus
+- Mild chronic hypertension
+
+IMPRESSION & CLINICAL PLAN:
+1. Acute Community-Acquired Pneumonia (CAP) with hypoxic respiratory failure.
+2. Order stat chest radiograph (PA and lateral views).
+3. Blood cultures x2, sputum gram stain and culture.
+4. Initiate supplemental oxygen via nasal cannula titrated to SpO2 >= 92%.
+5. Empiric IV antibiotic therapy (Ceftriaxone + Azithromycin).

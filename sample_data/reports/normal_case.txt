@@ -1,0 +1,25 @@
+PATIENT NAME: Marcus Vance
+MRN: 10294820
+DATE OF BIRTH: 02/14/1992
+DATE OF EXAM: 11/20/2026
+ORDERING PHYSICIAN: Dr. Emily Hayes, MD
+LOCATION: CityWest Occupational Health Clinic
+
+CHIEF COMPLAINT:
+Annual routine occupational and executive health assessment. Asymptomatic.
+
+VITAL SIGNS:
+- Blood Pressure: 118/76 mmHg
+- Heart Rate: 66 bpm
+- Respiratory Rate: 14 breaths/min
+- Temperature: 36.6 C
+- SpO2: 99% on room air
+
+PHYSICAL EXAMINATION:
+Lungs clear to auscultation bilaterally; no wheezes, rales, or rhonchi.
+Cardiac: Regular rate and rhythm, normal S1/S2, no murmurs, rubs, or gallops.
+Abdomen: Soft, non-tender, non-distended.
+Extremities: No cyanosis, clubbing, or peripheral edema.
+
+IMPRESSION:
+Normal baseline clinical physical examination. Routine health maintenance.
